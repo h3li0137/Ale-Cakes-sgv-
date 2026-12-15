@@ -32,3 +32,15 @@ build/
 ### VS Code ###
 .vscode/
 /nbproject/
+
+### Segurança: chaves, certificados e bancos locais ###
+# Nunca versione chaves privadas, keystores ou bancos de dados locais.
+*.jks
+*.p12
+*.keystore
+*.pem
+*.key
+*.mv.db
+*.trace.db
+db.*
+.env

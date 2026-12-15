@@ -1,28 +1,44 @@
-# sgv
-Sistema Gerenciador de Vendas
-Sistema-exemplo para os alunos da disciplina de Programação Orientada a Objetos em Java.
+# SGV — Sistema Gerenciador de Vendas
 
-1- Desinstale qualquer jdk existente;
-1- Instale a JDK da Oracle (java 17)
-2- Instale o NetBeans
-3- Clone o projeto
-    a- Clique em: Team -> Git -> Clone...
-    b- coloque o seguinte endereço: https://github.com/pablorangel82/sgv.git. Não é necessário usuario e senha;
-    c- finish
+Sistema web de gerenciamento de vendas desenvolvido em Java com Spring Boot, a partir do projeto-exemplo da disciplina de Programação Orientada a Objetos. O repositório é mantido para fins de estudo e portfólio.
 
-4- Clique com o botão direito sobre o projeto. Clique em "build project"
-5- Agora, clique com o botão direito sobre o projeto. Clique em "Run"
-6- Abra o navegador. Escreva o endereço: https://localhost:8443/h2-console
-7- Coloque no campo JDBC URL: jdbc:h2:~/db
-8- Coloque no campo user: sgv
-9- Coloque no campo password: 123  
-10- Cole o seguinte comando na caixa de comandos: 
+## Tecnologias
 
-insert into Usuario (login,senha, papel, id) values
-('admin','$2a$10$K6PG.YUsSpMT/LOyPpeB5eUVdPImfDfSH.N0xLHAC1NbgbIBhraHe','ADMIN',1);
+- Java 17
+- Spring Boot 3.0.6 (Web, Data JPA, Security, Thymeleaf e Validation)
+- Maven (com wrapper incluído no projeto)
+- Banco de dados H2 (ambiente de desenvolvimento)
+- Lombok
 
-11- Clique no botão run (botão verde);
+## Pré-requisitos
 
-12- No navegador, escreva o endereço: https://localhost:8443/.
-13- Logue com o usuario admin e senha 123
-14- Pronto! Sistema configurado!
+- JDK 17 instalado
+- Git (opcional, para clonar o repositório)
+
+Não é necessário instalar o Maven separadamente: o projeto inclui o Maven Wrapper (`mvnw`).
+
+## Como executar
+
+```bash
+git clone https://github.com/h3li0137/Ale-Cakes-sgv-.git
+cd Ale-Cakes-sgv-
+./mvnw spring-boot:run
+```
+
+No Windows, use `mvnw.cmd spring-boot:run`.
+
+Com a aplicação no ar, acesse o endereço local configurado no projeto (por padrão, `https://localhost:8443/`).
+
+## Configuração e segurança
+
+- Credenciais de acesso, chaves e certificados são configuração local de cada ambiente: **não devem ser commitados** no repositório.
+- O `.gitignore` do projeto ignora arquivos de keystore (`*.jks`, `*.p12`), bancos locais (`*.mv.db`) e arquivos `.env`.
+- Para rodar localmente, gere suas próprias chaves e configure os usuários iniciais no seu ambiente de desenvolvimento.
+
+## Origem do projeto
+
+Baseado no sistema-exemplo utilizado nas aulas de Programação Orientada a Objetos em Java, adaptado durante os estudos.
+
+## Autor
+
+Helio — estudante de Análise e Desenvolvimento de Sistemas (ADS), em busca de oportunidades júnior em tecnologia.
