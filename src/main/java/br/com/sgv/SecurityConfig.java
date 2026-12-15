@@ -1,7 +1,6 @@
 package br.com.sgv;
 
-import javax.sql.DataSource;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -16,24 +15,34 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
 /**
+ * Configuracao de seguranca da aplicacao.
  *
- * @author Pablo Rangel <pablo.rangel@gmail.com>
- * @date 13/05/2021
- * @brief class SecurityConfig
+ * <p>Projeto de estudos: login por formulario, senhas com BCrypt
+ * e autorizacao por papel (ADMIN para a area de usuarios e para
+ * o console do H2, quando ele e habilitado localmente).</p>
  */
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
 
-    @Autowired
-    private DataSource dataSource;
+    /**
+     * HTTPS so e exigido quando o SSL esta habilitado
+     * (SSL_ENABLED=true). Assim o projeto roda localmente em
+     * HTTP para estudo, sem redirecionar para uma porta segura
+     * que nao esta configurada.
+     */
+    @Value("${server.ssl.enabled:false}")
+    private boolean sslEnabled;
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity
                 .authorizeHttpRequests(requests -> requests
                 .requestMatchers("/usuarios/**").hasRole("ADMIN")
-                .requestMatchers(AntPathRequestMatcher.antMatcher("/h2-console/**")).permitAll()
+                // O console do H2 fica desligado por padrao
+                // (H2_CONSOLE_ENABLED). Quando ligado localmente,
+                // exige usuario ADMIN -- nunca acesso publico.
+                .requestMatchers(AntPathRequestMatcher.antMatcher("/h2-console/**")).hasRole("ADMIN")
                 .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
@@ -45,16 +54,19 @@ public class SecurityConfig {
                 .logout(logout -> logout
                 .permitAll()
                 .logoutUrl("/logout"))
-                .headers(headers -> headers.frameOptions().disable())
+                // O console do H2 usa frames da mesma origem.
+                .headers(headers -> headers.frameOptions().sameOrigin())
+                // O console do H2 nao envia token CSRF; a excecao
+                // vale so para ele, que e ADMIN e vem desligado.
                 .csrf(csrf -> csrf
                         .ignoringRequestMatchers(AntPathRequestMatcher.antMatcher("/h2-console/**")));
-        httpSecurity.headers()
-                .frameOptions()
-                .sameOrigin();
-        httpSecurity
-                .requiresChannel()
-                .anyRequest()
-                .requiresSecure();
+
+        if (sslEnabled) {
+            httpSecurity
+                    .requiresChannel()
+                    .anyRequest()
+                    .requiresSecure();
+        }
 
         return httpSecurity.build();
     }
@@ -77,14 +89,6 @@ public class SecurityConfig {
         authProvider.setPasswordEncoder(passwordEncoder());
 
         return authProvider;
-    }
-
-    public DataSource getDataSource() {
-        return dataSource;
-    }
-
-    public void setDataSource(DataSource dataSource) {
-        this.dataSource = dataSource;
     }
 
     @Bean
