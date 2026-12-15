@@ -1,6 +1,15 @@
-/**
- * Author:  Pablo Rangel <pablo.rangel@gmail.com>
- * Created: 2 de jul de 2021
- */
-insert into Usuario (login,senha, papel, id) values
-('admin','$2a$10$K6PG.YUsSpMT/LOyPpeB5eUVdPImfDfSH.N0xLHAC1NbgbIBhraHe','ADMIN',1);
+-- Modelo para criar o usuario administrador inicial.
+--
+-- Nenhuma credencial real fica versionada neste repositorio.
+-- Para usar:
+--   1. Gere localmente um hash BCrypt da senha que voce
+--      escolheu (a aplicacao usa BCryptPasswordEncoder).
+--   2. Substitua os placeholders abaixo pelos seus valores
+--      apenas no seu ambiente local -- nao commite o resultado.
+--   3. Execute o INSERT no seu banco local (por exemplo, pelo
+--      console do H2 habilitado localmente com
+--      H2_CONSOLE_ENABLED=true, apos o primeiro login ADMIN
+--      criado direto no banco, ou por um cliente SQL).
+--
+-- insert into Usuario (login, senha, papel, id) values
+-- ('<seu-login-admin>', '<hash-bcrypt-gerado-localmente>', 'ADMIN', 1);
