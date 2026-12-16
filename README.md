@@ -35,6 +35,12 @@ src/main/resources/
 └── application.properties  # Configuração via variáveis de ambiente
 ```
 
+## Arquitetura
+
+![Diagrama da arquitetura do SGV](docs/arquitetura.svg)
+
+*Diagrama da arquitetura (não é uma captura de tela): fluxo MVC do Spring Boot, com templates Thymeleaf, segurança e persistência via Spring Data JPA no banco H2 de desenvolvimento.*
+
 ## Pré-requisitos
 
 - JDK 17 instalado
